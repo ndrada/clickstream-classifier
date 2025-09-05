@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>ClickStream Classifier - Demo</title>
+</head>
+<body>
+    <div class="info">
+        <div class="header">
+            <h2>ClickStream Classifier</h2>
+            <p>Click a button to generate an events and classify it.</p>
+            <div>
+                <button id="humanBtn">Send human clicks</button>
+                <button id="botBtn">Send bot clicks</button>
+                <label style="margin-left:12px; font-size:12px;">
+                    <input type="checkbox" id="debugToggle"> Debug: raw events
+                </label>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <h3>Bot vs Human Charts</h3>
+            <div class="charts grid">
+                <div class="chart-wrapper">
+                    <h4>Totals (All-Time)</h4>
+                    <canvas id="eventsChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h4>Real Users / day</h4>
+                    <canvas id="realChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h4>Fake users / day</h4>
+                    <canvas id="fakeChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h4>Fake user rate / day</h4>
+                    <canvas id="rateChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <h3>Users (latest 100 events)</h3>
+            <div class="table-scroll">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>adId</th>
+                            <th>domain</th>
+                            <th>userAgent</th>
+                            <th>browser</th>
+                            <th>ip</th>
+                            <th>country</th>
+                            <th>classification</th>
+                            <th>createdAt</th>
+                            <th>clickCount</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clicks hidden" id="debugBlock">
+        <!-- section for displaying past events -->
+        <h3>Raw events</h3>
+        <pre id="list">[]</pre>
+     </div>
+     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+     <script src="app.js" defer></script>
+</body>
+</html>
